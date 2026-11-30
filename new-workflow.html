@@ -74,7 +74,7 @@
 </style>
 </head>
 <body>
-<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-11-30T19:59:00+08:00">2026.11.30 19:59</time><span class="badge">新版业务旅程</span></div></header>
+<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-11-30T20:20:00+08:00">2026.11.30 20:20</time><span class="badge">新版业务旅程</span></div></header>
 <div class="nav-wrap"><nav class="frame nav" aria-label="流程视图">
   <button class="tab" data-view="journey" aria-selected="true"><span>01</span>业务旅程</button>
   <button class="tab" data-view="lanes" aria-selected="false"><span>02</span>角色泳道</button>
@@ -540,13 +540,13 @@ const nodes = [
     "owner": "客户",
     "with": "PM、SM",
     "system": "客户报价页",
-    "entry": "客户密码链接 → 报价清单 → 勾选准确报价 → 确认所选报价",
+    "entry": "客户密码链接 → 左侧选择报价范围 → 右侧多选品类 → 确认所选品类",
     "input": "客户会话通过密码验证，当前发布版本有效。",
-    "action": "项目总览、内部预览和客户清单按品类分别列出“全部、原单、加单1、加单2…”准确单据切换项，每份独立显示单号及新报价提醒，不把多次加单合并为同一选择。默认全部汇总；选择具体单后，清单、当前品类及空间金额跟随该单，整屋全部品类总额保留项目汇总。切换品类恢复全部；原空间不适用于所选单时恢复全部空间。查看选择与报价确认勾选相互独立。 客户切换到实际展示的准确当前版本或打开对应详情后，清除该份新报价提醒；全部不批量清除，内部预览不代客户已读。客户明确勾选后最终确认，每份覆盖其全部适用空间，未选项不确认。 Summary正式对客更新后独立显示“有更新”、发布时间及变化项；客户实际查看准确版本后清除。暂存、内部预览、内部链接及合同导出不触发，查看不等于报价确认。",
+    "action": "客户左侧按品类选择全部、原单或某次加单，右侧每个品类仍只显示一行，按该品类所选报价范围汇总完整金额并参与多选确认，不另列一套原单和加单确认行。选择全部表示该品类全部当前有效原单及加单均在确认范围；选择某份单仅包含该单。各品类分别记住所选范围，跨品类浏览保留选择与勾选。 右侧统一展示已选品类数、报价份数、完整金额及范围后提交，每份报价覆盖其全部适用空间。明确切换已勾选品类的范围同步更新其待确认项，其他品类勾选保持；已确认记录不重复。客户实际查看准确报价版本清除该份新报价提醒；Summary正式更新独立提醒，客户实际查看对应版本清除，暂存及内部预览不提醒。",
     "outputs": [
       [
         "客户确认记录",
-        "各准确报价分别追加版本、空间修订、快照及同次提交标识；分别即时通知当前SM、PM及有效协助，同人去重。"
+        "按右侧勾选品类的所选范围，分别为各准确原单／加单追加确认版本、空间修订、快照及同次提交标识；分别通知当前SM、PM及有效协助，同人去重。"
       ],
       [
         "Summary查看记录",
@@ -1718,6 +1718,6 @@ if(link)requestAnimationFrame(()=>$('[data-node="'+state.selected+'"]')?.scrollI
 </script>
 
 
-<script src="./release-notice-loader.js?v=f3e7d8c70777cb94426e36f41730fb39afbcc710cd8c4946d2e6db6448358779" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="f3e7d8c70777cb94426e36f41730fb39afbcc710cd8c4946d2e6db6448358779" data-release-built-at="2026-11-30T12:00:02.465Z"></script>
+<script src="./release-notice-loader.js?v=8547b4a0562ee6392cc8c248afdb11200752bd05fcf5720145f5ea6961f2e9bf" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="8547b4a0562ee6392cc8c248afdb11200752bd05fcf5720145f5ea6961f2e9bf" data-release-built-at="2026-11-30T12:20:44.158Z"></script>
 </body>
 </html>
