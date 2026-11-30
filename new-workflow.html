@@ -74,7 +74,7 @@
 </style>
 </head>
 <body>
-<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-11-30T17:46:00+08:00">2026.11.30 17:46</time><span class="badge">新版业务旅程</span></div></header>
+<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-11-30T18:25:00+08:00">2026.11.30 18:25</time><span class="badge">新版业务旅程</span></div></header>
 <div class="nav-wrap"><nav class="frame nav" aria-label="流程视图">
   <button class="tab" data-view="journey" aria-selected="true"><span>01</span>业务旅程</button>
   <button class="tab" data-view="lanes" aria-selected="false"><span>02</span>角色泳道</button>
@@ -360,7 +360,7 @@ const nodes = [
     "system": "CRM",
     "entry": "产品报价待办 / 商机详情 → 报价编辑",
     "input": "待接受或已接受采购商机，当前人员有报价权限。",
-    "action": "直接编制产品报价或绑定本人有权使用的独立草稿。暂存保留工作稿；正式提交校验本模板必填项、价格公式、实际使用的项目空间、CBM和Weight。组件图片、型号、尺寸等基础资料必填；价格随模板成员金额只读汇总，回原产品行改价。绑定候选只限本人创建、担任方案经理或SM助理的草稿，部门权限不扩大草稿选择范围。项目PM、OKB商务经理、PM助理不能仅凭项目身份编辑报价。 PM仅可快速调整本人项目普通产品报价的整单折后金额，不因此获得完整报价编辑权。",
+    "action": "直接编制产品报价或绑定本人有权使用的独立草稿。暂存保留工作稿；正式提交校验本模板必填项、价格公式、实际使用的项目空间、CBM和Weight。组件图片、型号、尺寸等基础资料必填；价格随模板成员金额只读汇总，回原产品行改价。绑定候选只限本人创建、担任方案经理或SM助理的草稿，部门权限不扩大草稿选择范围。项目PM、OKB商务经理、PM助理不能仅凭项目身份编辑产品模板。 当前项目PM、有效PM助理、已设置且有效的OKB商务经理，以及获当前PM或该商务所属部门授权的人员（含全部门）均可使用完整产品报价快速编辑，字段范围与原快速编辑相同。部门授权须显式配置并覆盖对应人员所属部门及其下级；同部门关系本身不授权。项目未设置有效商务时，不成立商务部门授权；PM助理所属部门不自动获得权限。",
     "outputs": [
       [
         "报价工作稿",
@@ -391,7 +391,7 @@ const nodes = [
     "x": 2,
     "y": 1,
     "title": "提交产品报价 · 生成销售订单",
-    "owner": "SM / SM助理 / 实战培训师 / 对应部门授权人员；当前项目PM（普通产品报价整单折后金额）",
+    "owner": "SM / SM助理 / 实战培训师 / 对应部门授权人员；当前项目PM、有效PM助理、已设置且有效的OKB商务经理，以及获当前PM或该商务所属部门授权的人员（含全部门）（完整快速编辑）",
     "with": "PM、CRM 系统",
     "system": "CRM",
     "entry": "产品报价编辑 → 提交，或绑定草稿 → 提交；或订单行快速编辑 → 提交报价",
@@ -754,12 +754,12 @@ const nodes = [
     "x": 2,
     "y": 1,
     "title": "重办已提交报价",
-    "owner": "SM / SM助理 / 实战培训师 / 对应部门授权人员；当前项目PM（仅整单折后金额）",
+    "owner": "SM / SM助理 / 实战培训师 / 对应部门授权人员；当前项目PM、有效PM助理、已设置且有效的OKB商务经理，以及获当前PM或该商务所属部门授权的人员（含全部门）（完整快速编辑）",
     "with": "PM",
     "system": "CRM",
     "entry": "原报价编辑 → 暂存；项目档案 → 保存相关空间变更",
     "input": "已提交且仍可编辑的报价需要修改，或产品报价受项目空间变更影响。",
-    "action": "普通编辑暂存仅保存工作稿，原报价待办保持已处理，上一有效发布和ERP内容保留。空间改名、合并及归属调整更新当前总览并重置受影响客户确认，不撤回报价；仅删除含已提交产品的可编辑空间撤回受影响整张报价并激活原待办，通知当前负责人及有效协助核对重提。已备货关联空间不能直接删除。 最新已暂存工作稿可打开快速编辑，首次暂存也可使用；提交时统一校验产品、模板、空间、表单和最新状态，未通过则保留输入。PM仅调整本人项目普通产品报价的整单折后金额。",
+    "action": "普通编辑暂存仅保存工作稿，原报价待办保持已处理，上一有效发布和ERP内容保留。空间改名、合并及归属调整更新当前总览并重置受影响客户确认，不撤回报价；仅删除含已提交产品的可编辑空间撤回受影响整张报价并激活原待办，通知当前负责人及有效协助核对重提。已备货关联空间不能直接删除。 最新已暂存工作稿可打开快速编辑，首次暂存也可使用；提交时统一校验产品、模板、空间、表单和最新状态，未通过则保留输入。当前项目PM、有效PM助理、已设置且有效的OKB商务经理，以及获当前PM或该商务所属部门授权的人员（含全部门）均可使用完整产品报价快速编辑，字段范围与原快速编辑相同。部门授权须显式配置并覆盖对应人员所属部门及其下级；同部门关系本身不授权。项目未设置有效商务时，不成立商务部门授权；PM助理所属部门不自动获得权限。",
     "outputs": [
       [
         "工作稿或受影响原待办",
@@ -905,7 +905,7 @@ const nodes = [
     "system": "CRM",
     "entry": "项目人员卡片 → 编辑；分配商机待办 → 协助人员",
     "input": "本项目允许配置。",
-    "action": "分别安排OKB商务经理和PM助理，权限相同、允许同人兼任。二者只有项目协作权限，不因项目身份取得报价编辑权。安排、更换、取消通知对应人员并同步项目群成员请求。",
+    "action": "分别安排OKB商务经理和PM助理，权限相同、允许同人兼任。二者保留项目协作权限，并按产品报价快速编辑规则使用完整表单；不因此获得产品模板或设计单编辑、草稿绑定或人员配置权。安排、更换、取消通知对应人员并同步项目群成员请求。",
     "outputs": [
       [
         "项目安排",
@@ -1714,6 +1714,6 @@ if(link)requestAnimationFrame(()=>$('[data-node="'+state.selected+'"]')?.scrollI
 </script>
 
 
-<script src="./release-notice-loader.js?v=eb56b905b4f9a555f7e7dc2af746eca256f5cfc473239f2e5f25b5152143770b" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="eb56b905b4f9a555f7e7dc2af746eca256f5cfc473239f2e5f25b5152143770b" data-release-built-at="2026-11-30T09:46:19.226Z"></script>
+<script src="./release-notice-loader.js?v=cc588d3a6fbe6571e999956e9a6b9dc966b44ee630d7e9b5f38deb89912cb544" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="cc588d3a6fbe6571e999956e9a6b9dc966b44ee630d7e9b5f38deb89912cb544" data-release-built-at="2026-11-30T10:25:56.772Z"></script>
 </body>
 </html>
