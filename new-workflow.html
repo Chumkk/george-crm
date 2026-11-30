@@ -74,7 +74,7 @@
 </style>
 </head>
 <body>
-<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-11-30T10:32:00+08:00">2026.11.30 10:32</time><span class="badge">新版业务旅程</span></div></header>
+<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-11-30T15:05:00+08:00">2026.11.30 15:05</time><span class="badge">新版业务旅程</span></div></header>
 <div class="nav-wrap"><nav class="frame nav" aria-label="流程视图">
   <button class="tab" data-view="journey" aria-selected="true"><span>01</span>业务旅程</button>
   <button class="tab" data-view="lanes" aria-selected="false"><span>02</span>角色泳道</button>
@@ -129,7 +129,7 @@ const stages = [
     "name": "分配与承接",
     "short": "按资格分配，成功办理业务后接受",
     "output": "待接受商机与原报价待办",
-    "note": "普通品类共用同项目品类名额；其他部门按SM及自定义名称查重，跨区或转介绍先审批。成功接受本身不结束产品报价待办。"
+    "note": "普通品类共用同项目品类名额；其他部门按SM及自定义名称查重，跨区或转介绍先审批。成功接受本身不结束产品报价待办。 George项目分配OKB的SM前，先设置项目OKB商务经理。"
   },
   {
     "name": "报价与订单",
@@ -235,7 +235,7 @@ const nodes = [
     "system": "CRM",
     "entry": "分配商机待办 / 项目详情 → 分配商机",
     "input": "项目已建立，当前人员有分配权限。空间可在分配后随正式报价汇总。",
-    "action": "按OA实际主副部门、标准品类及区域资格选择SM，或选择设计师主管；普通品类同项目共用一个当前SM名额，其他部门按SM及自定义名称校验，不得占用固定品类名称。跨区域及转介绍先审批。",
+    "action": "按OA实际主副部门、标准品类及区域资格选择SM，或选择设计师主管；普通品类同项目共用一个当前SM名额，其他部门按SM及自定义名称校验，不得占用固定品类名称。跨区域及转介绍先审批。 George项目按已保存项目部门划分，非OKB均属George；分配OKB的SM前先设置有效OKB商务经理，分配页面提供便捷入口并保留输入。",
     "outputs": [
       [
         "待接受商机及报价待办",
@@ -272,7 +272,7 @@ const nodes = [
     "system": "CRM",
     "entry": "待办中心 → 跨区域 / 转介绍商机审批",
     "input": "已收到跨区域或转介绍申请及适用资料。",
-    "action": "核对当前人员资格、OA部门区域、项目与品类名额、原因及附件；保存与通过前再次校验，审批通过生成准确商机和报价待办。",
+    "action": "核对当前人员资格、OA部门区域、项目与品类名额、原因及附件；保存与通过前再次校验，审批通过生成准确商机和报价待办。 George项目分配OKB的SM时，审批生成前仍须有有效OKB商务经理。",
     "outputs": [
       [
         "审批记录",
@@ -1714,6 +1714,6 @@ if(link)requestAnimationFrame(()=>$('[data-node="'+state.selected+'"]')?.scrollI
 </script>
 
 
-<script src="./release-notice-loader.js?v=b71bfa1433e1120b7cfbd3d669b1ee02d41777f5b6f03d370647ca8f98c64907" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="b71bfa1433e1120b7cfbd3d669b1ee02d41777f5b6f03d370647ca8f98c64907" data-release-built-at="2026-11-30T02:42:03.183Z"></script>
+<script src="./release-notice-loader.js?v=70892c85857a1dd64920e3e95a16c946429ca2e7ee6805346895fd811b1f792d" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="70892c85857a1dd64920e3e95a16c946429ca2e7ee6805346895fd811b1f792d" data-release-built-at="2026-11-30T07:06:32.726Z"></script>
 </body>
 </html>
