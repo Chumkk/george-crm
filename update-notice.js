@@ -87,9 +87,11 @@
     const box = doc.createElement('dialog'); box.id = 'crm-release-notice';
     box.setAttribute('aria-labelledby', 'crm-release-title');
     box.setAttribute('aria-describedby', 'crm-release-description');
-    const title = options.documentKey ? '文档有新版本' : '页面有新版本';
-    const description = options.documentKey ? '点击「立即刷新」查看最新文档。' : '点击「立即刷新」加载最新版。正在编辑的内容请先保存。';
+    const client=!!options.client;let customerWarned=false;const customerState=()=>win.CRMCustomerRefresh?.state?.()||{pending:0,language:'zh'};const english=client&&customerState().language==='en';
+    const title = client?(english?'An update is available':'页面有更新'):options.documentKey ? '文档有新版本' : '页面有新版本';
+    const description = client?(english?'Refresh to load the latest page. This keeps the same shared quotation.':'刷新即可加载新版页面，仍查看当前分享的报价。'):options.documentKey ? '点击「立即刷新」查看最新文档。' : '点击「立即刷新」加载最新版。正在编辑的内容请先保存。';
     box.innerHTML = '<h2 id="crm-release-title">' + title + '</h2><p id="crm-release-description">' + description + '</p><p data-release-warning hidden role="alert"></p><div><button type="button" data-release-later autofocus>稍后</button><button type="button" data-release-save hidden>返回报价暂存</button><button type="button" data-release-refresh>立即刷新</button></div>';
+    if(client){box.querySelector('[data-release-later]').textContent=english?'Later':'稍后';box.querySelector('[data-release-refresh]').textContent=english?'Refresh':'刷新到最新版';}
     const style = doc.createElement('style');
     style.textContent = `
       #crm-release-notice{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:clamp(20px,5vw,32px);border:0;border-top:5px solid #1677ff;border-radius:14px;background:white;color:#233b53;box-shadow:0 18px 70px #10233755;font:15px/1.65 system-ui,sans-serif}
@@ -109,6 +111,7 @@
     let busy = false, cancelled = false, controller = null;
     box.querySelector('[data-release-later]').onclick = () => box.close();
     box.querySelector('[data-release-save]').onclick = () => {
+      if(client)return;
       const frame = pendingQuotationFrame(doc);
       box.close();
       if (frame) {
@@ -146,8 +149,10 @@
       if (description) description.textContent = '先暂存所有未保存的报价工作稿，确认成功后加载新版。不会提交报价或发送POMS请求。';
       refresh.textContent = '暂存并刷新';
     }
+    function explainCustomerPending(){const warning=box.querySelector('[data-release-warning]');warning.hidden=false;warning.textContent=english?'Your unsubmitted selections will be cleared. You can select them again after refreshing. Refreshing will not approve any quotation.':'当前尚未提交的勾选会在刷新后清空，请重新勾选；刷新不会确认任何报价。';refresh.textContent=english?'Refresh anyway':'仍然刷新';customerWarned=true;}
     refresh.onclick = async () => {
       if (busy) return;
+      if(client){if(customerState().pending>0&&!customerWarned){explainCustomerPending();return;}refreshNow();return;}
       const frame = pendingQuotationFrame(doc);
       if (frame) {
         explainPending();
@@ -164,17 +169,17 @@
       refreshNow();
     };
     doc.body.appendChild(box);
-    if (pendingQuotationFrame(doc)) explainPending();
+    if(client){if(customerState().pending>0)explainCustomerPending();}else if (pendingQuotationFrame(doc)) explainPending();
     box.showModal();
   }
   root.CRMReleaseNotice = { createReleaseWatcher, quotationNeedsSave, showNotice, rememberReading, restoreReading, saveQuotationsBeforeRefresh };
-  if (root.document?.body && root.document.documentElement?.dataset?.entry !== 'client') {
+  if (root.document?.body) {
     const script = root.document.currentScript;
     const documentKey = script.dataset.releaseDocument || '';
     root.CRMReleaseNotice.documentKey = documentKey;
     restoreReading(root, documentKey);
     try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch { /* Independent readers run their own observer. */ }
     const url = new URL('./app-release.json', script.src).href;
-    root.CRMReleaseNotice.watcher = createReleaseWatcher({ version: script.dataset.releaseVersion || "156e7209a0a7e25ce236b98439e5a7a809b9e1c3e91fbea92f42a4d3e09942a9", builtAt: script.dataset.releaseBuiltAt || "2026-12-01T11:25:36.468Z", documentKey, url, onUpdate: release => { try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch {} showNotice(root.document, root, { documentKey, version: release.version }); }, fetch: root.fetch.bind(root), document: root.document, window: root });
+    root.CRMReleaseNotice.watcher = createReleaseWatcher({ version: script.dataset.releaseVersion || "c94f34e0e95801bbebadb06528fbd2f838395a1a89d738be93e30c68cadab932", builtAt: script.dataset.releaseBuiltAt || "2026-12-01T11:52:42.519Z", documentKey, url, onUpdate: release => { try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch {} showNotice(root.document, root, { documentKey, version: release.version, client:root.document.documentElement?.dataset?.entry==='client' }); }, fetch: root.fetch.bind(root), document: root.document, window: root });
   }
 })(typeof window === 'undefined' ? globalThis : window);
