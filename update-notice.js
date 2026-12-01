@@ -143,7 +143,7 @@
       warning.textContent = message || (name ? '报价「' + name + '」' : '报价') + '有未暂存内容。点击「暂存并刷新」先暂存工作稿，确认成功后加载新版；不会提交报价。';
       box.querySelector('[data-release-save]').hidden = false;
       const description = box.querySelector('#crm-release-description');
-      if (description) description.textContent = '先暂存所有未保存的报价工作稿，确认成功后加载新版。不会提交报价或发送ERP请求。';
+      if (description) description.textContent = '先暂存所有未保存的报价工作稿，确认成功后加载新版。不会提交报价或发送POMS请求。';
       refresh.textContent = '暂存并刷新';
     }
     refresh.onclick = async () => {
@@ -175,6 +175,6 @@
     restoreReading(root, documentKey);
     try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch { /* Independent readers run their own observer. */ }
     const url = new URL('./app-release.json', script.src).href;
-    root.CRMReleaseNotice.watcher = createReleaseWatcher({ version: script.dataset.releaseVersion || "6a95c54b5e6e262078d1a92395667885ca7fd6121361bb29de6180db7c57d63f", builtAt: script.dataset.releaseBuiltAt || "2026-12-01T07:29:51.413Z", documentKey, url, onUpdate: release => { try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch {} showNotice(root.document, root, { documentKey, version: release.version }); }, fetch: root.fetch.bind(root), document: root.document, window: root });
+    root.CRMReleaseNotice.watcher = createReleaseWatcher({ version: script.dataset.releaseVersion || "fea3d1d09c83ad705debad6d1dec37ee808d2a4530c0f2ce029241a647eda0ac", builtAt: script.dataset.releaseBuiltAt || "2026-12-01T08:24:45.753Z", documentKey, url, onUpdate: release => { try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch {} showNotice(root.document, root, { documentKey, version: release.version }); }, fetch: root.fetch.bind(root), document: root.document, window: root });
   }
 })(typeof window === 'undefined' ? globalThis : window);

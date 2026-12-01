@@ -111,7 +111,7 @@
         <tr><td>CRM</td><td>客户与项目建档、区域内分配、技术部拉商机、虚拟单、产品草稿绑定和设计单录入。</td></tr>
         <tr><td>企业微信</td><td>跨区域及转介绍申请交总经办审批，批准后由 PM 联系技术部。</td></tr>
         <tr><td>线下图纸及 Excel</td><td>各品类 SM 清洗图纸、分别制作报价。各 SM 分别交付，或由 PM 汇总发送。</td></tr>
-        <tr><td>ERP</td><td>产品按金额虚拟单收款，补录正式产品资料后按条件备货；设计按设计单收款。</td></tr>
+        <tr><td>POMS</td><td>产品按金额虚拟单收款，补录正式产品资料后按条件备货；设计按设计单收款。</td></tr>
       </tbody></table>
       <h3>查看新版</h3>
       <p>当前业务规则可在<a href="./new-workflow.html">新版流程图</a>查看。</p>
@@ -143,14 +143,14 @@ const stages = [
   {
     "name": "虚拟单与收款",
     "short": "先用金额虚拟单收款",
-    "output": "ERP 实收记录",
-    "note": "线下报价确认后，PM 创建金额虚拟单并传 ERP 收款。"
+    "output": "POMS 实收记录",
+    "note": "线下报价确认后，PM 创建金额虚拟单并传 POMS 收款。"
   },
   {
     "name": "补录与备货",
     "short": "绑定商机 · 补明细",
-    "output": "ERP 产品备货",
-    "note": "补录正式产品明细，核验实收达到 20% 及产品资料齐全，再由 PM 或 SM 在 ERP 备货。"
+    "output": "POMS 产品备货",
+    "note": "补录正式产品明细，核验实收达到 20% 及产品资料齐全，再由 PM 或 SM 在 POMS 备货。"
   }
 ];
 const nodes = [
@@ -479,18 +479,18 @@ const nodes = [
     "system": "CRM",
     "entry": "CRM · 创建金额虚拟单",
     "input": "按上一站的业务结果办理。",
-    "action": "依据线下报价创建仅含金额的虚拟单，并传 ERP。",
+    "action": "依据线下报价创建仅含金额的虚拟单，并传 POMS。",
     "outputs": [
       [
         "创建金额虚拟单结果",
-        "ERP 可依据金额虚拟单收款，产品明细后续补录。"
+        "POMS 可依据金额虚拟单收款，产品明细后续补录。"
       ]
     ],
-    "gate": "ERP 可依据金额虚拟单收款，产品明细后续补录。",
+    "gate": "POMS 可依据金额虚拟单收款，产品明细后续补录。",
     "routes": [
       [
         14,
-        "金额虚拟单传入 ERP"
+        "金额虚拟单传入 POMS"
       ]
     ]
   },
@@ -499,15 +499,15 @@ const nodes = [
     "phase": 3,
     "x": 2,
     "y": 1,
-    "title": "ERP 收款",
+    "title": "POMS 收款",
     "owner": "财务",
-    "system": "ERP",
-    "entry": "ERP · ERP 收款",
+    "system": "POMS",
+    "entry": "POMS · POMS 收款",
     "input": "按上一站的业务结果办理。",
     "action": "按该金额虚拟单办理并登记实际收款。",
     "outputs": [
       [
-        "ERP 收款结果",
+        "POMS 收款结果",
         "留下对应订单的实际收款金额。"
       ]
     ],
@@ -558,14 +558,14 @@ const nodes = [
     "system": "CRM",
     "entry": "CRM · 绑定商机并补产品",
     "input": "按上一站的业务结果办理。",
-    "action": "草稿绑定商机，补充原金额订单产品明细，再传 ERP。",
+    "action": "草稿绑定商机，补充原金额订单产品明细，再传 POMS。",
     "outputs": [
       [
         "绑定商机并补产品结果",
-        "ERP 得到正式产品明细。"
+        "POMS 得到正式产品明细。"
       ]
     ],
-    "gate": "ERP 得到正式产品明细。",
+    "gate": "POMS 得到正式产品明细。",
     "routes": [
       [
         17,
@@ -580,8 +580,8 @@ const nodes = [
     "y": 1,
     "title": "核对备货条件",
     "owner": "PM / SM",
-    "system": "ERP",
-    "entry": "ERP · 核对备货条件",
+    "system": "POMS",
+    "entry": "POMS · 核对备货条件",
     "input": "按上一站的业务结果办理。",
     "action": "核验本单实收达到订单金额的 20%，并已有完整产品资料。",
     "outputs": [
@@ -615,15 +615,15 @@ const nodes = [
     "phase": 4,
     "x": 4,
     "y": 1,
-    "title": "ERP 办理备货",
+    "title": "POMS 办理备货",
     "owner": "PM / SM",
-    "system": "ERP",
-    "entry": "ERP · ERP 办理备货",
+    "system": "POMS",
+    "entry": "POMS · POMS 办理备货",
     "input": "按上一站的业务结果办理。",
     "action": "在对应订单中手动办理产品备货。",
     "outputs": [
       [
-        "ERP 办理备货结果",
+        "POMS 办理备货结果",
         "产品订单进入后续履行。"
       ]
     ],
@@ -669,14 +669,14 @@ const nodes = [
     "outputs": [
       [
         "录入设计单结果",
-        "设计单传 ERP 办理收款。"
+        "设计单传 POMS 办理收款。"
       ]
     ],
-    "gate": "设计单传 ERP 办理收款。",
+    "gate": "设计单传 POMS 办理收款。",
     "routes": [
       [
         23,
-        "设计单传 ERP"
+        "设计单传 POMS"
       ]
     ]
   },
@@ -685,15 +685,15 @@ const nodes = [
     "phase": 3,
     "x": 1,
     "y": 1,
-    "title": "ERP 办理设计收款",
+    "title": "POMS 办理设计收款",
     "owner": "财务",
-    "system": "ERP",
-    "entry": "ERP · ERP 办理设计收款",
+    "system": "POMS",
+    "entry": "POMS · POMS 办理设计收款",
     "input": "按上一站的业务结果办理。",
     "action": "按设计单登记实际收款。",
     "outputs": [
       [
-        "ERP 办理设计收款结果",
+        "POMS 办理设计收款结果",
         "收款归入对应设计单。"
       ]
     ],
@@ -741,7 +741,7 @@ const flowDefinitions = {
   },
   "design": {
     "name": "设计流程",
-    "context": "PM 在项目签阅中添加设计师，设计师录入设计单，ERP 按设计单收款。",
+    "context": "PM 在项目签阅中添加设计师，设计师录入设计单，POMS 按设计单收款。",
     "groups": {
       "0": [
         1,
@@ -768,13 +768,13 @@ const flowDefinitions = {
         "name": "设计单",
         "short": "录入设计服务和费用",
         "output": "设计单",
-        "note": "设计师录入设计单后传 ERP。"
+        "note": "设计师录入设计单后传 POMS。"
       },
       "3": {
         "name": "设计收款",
-        "short": "ERP 按设计单收款",
+        "short": "POMS 按设计单收款",
         "output": "设计单实收记录",
-        "note": "财务在 ERP 按设计单登记实际收款。"
+        "note": "财务在 POMS 按设计单登记实际收款。"
       }
     }
   }
@@ -1218,6 +1218,6 @@ new ResizeObserver(()=>{
 syncFilters();render();
 if(link)requestAnimationFrame(()=>$('[data-node="'+state.selected+'"]')?.scrollIntoView({block:'center'}));
 </script>
-<script src="./release-notice-loader.js?v=695a9ae60e5f3185ad41c31796e4b88366a89d252f3834be25eb6207d055224c" defer data-crm-document-release data-release-document="workflow-comparison.html" data-release-version="695a9ae60e5f3185ad41c31796e4b88366a89d252f3834be25eb6207d055224c" data-release-built-at="2026-11-30T02:36:47.225Z"></script>
+<script src="./release-notice-loader.js?v=e402902e9a6bfbc8960d980404c01937c8171a8382578599980847682dee6fab" defer data-crm-document-release data-release-document="workflow-comparison.html" data-release-version="e402902e9a6bfbc8960d980404c01937c8171a8382578599980847682dee6fab" data-release-built-at="2026-12-01T08:09:03.505Z"></script>
 </body>
 </html>
