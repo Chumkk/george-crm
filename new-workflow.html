@@ -74,7 +74,7 @@
 </style>
 </head>
 <body>
-<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-12-02T11:11:00+08:00">2026.12.02 11:11</time><span class="badge">新版业务旅程</span></div></header>
+<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-12-02T14:43:00+08:00">2026.12.02 14:43</time><span class="badge">新版业务旅程</span></div></header>
 <div class="nav-wrap"><nav class="frame nav" aria-label="流程视图">
   <button class="tab" data-view="journey" aria-selected="true"><span>01</span>业务旅程</button>
   <button class="tab" data-view="lanes" aria-selected="false"><span>02</span>角色泳道</button>
@@ -327,7 +327,7 @@ const nodes = [
     "x": 3,
     "y": 3,
     "title": "待接受设计商机 · 设计报价待办",
-    "owner": "设计师主管 / 对应部门授权人员",
+    "owner": "设计师主管 / 对应部门授权人员 / 本商机有效SM助理",
     "with": "项目PM",
     "system": "CRM",
     "entry": "PM分配设计服务成功",
@@ -336,7 +336,7 @@ const nodes = [
     "outputs": [
       [
         "设计商机与原报价待办",
-        "不设置SM助理或实战培训师；沿用设计负责人、协调员及GDS协作。"
+        "可按个人默认及批量配置SM助理代录设计单，不配置实战培训师；设计执行负责人、协调员及GDS协作保持。"
       ]
     ],
     "gate": "创建设计单成功后继续办理设计业务。",
@@ -440,11 +440,11 @@ const nodes = [
     "x": 1,
     "y": 2,
     "title": "创建设计单",
-    "owner": "设计负责人 / 对应部门授权人员",
+    "owner": "设计负责人 / 对应部门授权人员 / 本商机有效SM助理",
     "with": "项目PM（查看与协作）",
     "system": "CRM",
     "entry": "设计报价待办 / 设计商机 → 创建设计单",
-    "input": "待接受或已接受设计商机，当前设计负责人有权限。",
+    "input": "待接受或已接受设计商机，当前设计负责人或本商机有效SM助理有录单权限。",
     "action": "填写设计费用、附件与备注，确认创建同一设计单；不使用产品报价暂存、组件或独立提交步骤。成功创建同时记录商机接受、POMS请求和原设计报价待办完成；不要求客户先确认。",
     "outputs": [
       [
@@ -936,7 +936,7 @@ const nodes = [
     "system": "CRM",
     "entry": "商机人员卡片 → 编辑；产品报价待办 → 协助人员",
     "input": "准确产品商机与报价待办存在，允许配置。",
-    "action": "分别设置SM助理和实战培训师，二者在本产品商机权限相同。商机卡片只显示本商机人员，不显示项目OKB商务经理和PM助理；设计商机不设置两岗位。产品报价待办入口与绑定草稿并排。",
+    "action": "分别设置SM助理和实战培训师，二者在本产品商机权限相同。商机卡片只显示本商机人员，不显示项目OKB商务经理和PM助理；设计商机的SM助理由个人默认与批量配置，设计不设置实战培训师。产品报价待办入口与绑定草稿并排。",
     "outputs": [
       [
         "商机安排",
@@ -967,11 +967,11 @@ const nodes = [
     "system": "CRM",
     "entry": "个人配置 → 协助人员 → 编辑",
     "input": "仅设置本人负责业务的默认值。",
-    "action": "仅单选PM助理、SM助理；每类两个覆盖范围均默认不勾选且同类互斥。覆盖已有协助仅更新本人已配置对应助理的记录；覆盖已有项目／产品商机包含本人尚未配置助理的可配置记录。两项不选仅更新新业务默认值。确认展示准确范围后才生效；不改OKB商务经理、实战培训师或旧订单人员快照，列表末列查看实际范围的只读操作记录。",
+    "action": "仅单选PM助理、SM助理；每类两个覆盖范围均默认不勾选且同类互斥。覆盖已有协助仅更新本人已配置对应助理的记录；覆盖已有项目／产品及设计商机包含本人尚未配置助理的可配置记录。两项不选仅更新新业务默认值。确认展示准确范围后才生效；不改OKB商务经理、实战培训师或旧订单人员快照，列表末列查看实际范围的只读操作记录。 设计商机仅带入SM助理，可代录／修改设计单，设计执行、图纸审核及关键人员配置权限保持。",
     "outputs": [
       [
         "个人默认值与可选覆盖",
-        "新项目按PM默认值，新产品商机按SM默认值；加单优先继承来源商机，包括空安排。"
+        "新项目按PM默认值，新产品及设计商机按SM／设计负责人默认值；加单优先继承来源商机，包括空安排。"
       ]
     ],
     "gate": "仅改默认值而未改变实际安排时不发人员安排通知。",
@@ -1718,6 +1718,6 @@ if(link)requestAnimationFrame(()=>$('[data-node="'+state.selected+'"]')?.scrollI
 </script>
 
 
-<script src="./release-notice-loader.js?v=25c31f720ac324db1a00e3e6d0052fc44e21cb7c0848054bc971842337a91542" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="25c31f720ac324db1a00e3e6d0052fc44e21cb7c0848054bc971842337a91542" data-release-built-at="2026-12-02T03:12:09.855Z"></script>
+<script src="./release-notice-loader.js?v=5ea30ca24b7cc9b5590ea1a6b5574ee7b53e2601804912a1f3eeb45added5f53" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="5ea30ca24b7cc9b5590ea1a6b5574ee7b53e2601804912a1f3eeb45added5f53" data-release-built-at="2026-12-02T06:43:17.551Z"></script>
 </body>
 </html>
