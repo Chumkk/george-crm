@@ -74,7 +74,7 @@
 </style>
 </head>
 <body>
-<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-12-02T14:43:00+08:00">2026.12.02 14:43</time><span class="badge">新版业务旅程</span></div></header>
+<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-12-02T16:09:00+08:00">2026.12.02 16:09</time><span class="badge">新版业务旅程</span></div></header>
 <div class="nav-wrap"><nav class="frame nav" aria-label="流程视图">
   <button class="tab" data-view="journey" aria-selected="true"><span>01</span>业务旅程</button>
   <button class="tab" data-view="lanes" aria-selected="false"><span>02</span>角色泳道</button>
@@ -336,7 +336,7 @@ const nodes = [
     "outputs": [
       [
         "设计商机与原报价待办",
-        "可按个人默认及批量配置SM助理代录设计单，不配置实战培训师；设计执行负责人、协调员及GDS协作保持。"
+        "可从人员卡片或设计报价待办单项配置SM助理，也可按个人默认及批量配置；不配置实战培训师，设计执行及审核权限保持。"
       ]
     ],
     "gate": "创建设计单成功后继续办理设计业务。",
@@ -931,16 +931,16 @@ const nodes = [
     "phase": 1,
     "x": 2,
     "y": 1,
-    "title": "产品商机协助人员",
+    "title": "商机协助人员",
     "owner": "当前SM / 对应部门授权人员 / 开发人员",
     "system": "CRM",
-    "entry": "商机人员卡片 → 编辑；产品报价待办 → 协助人员",
-    "input": "准确产品商机与报价待办存在，允许配置。",
-    "action": "分别设置SM助理和实战培训师，二者在本产品商机权限相同。商机卡片只显示本商机人员，不显示项目OKB商务经理和PM助理；设计商机的SM助理由个人默认与批量配置，设计不设置实战培训师。产品报价待办入口与绑定草稿并排。",
+    "entry": "商机人员卡片 → 编辑；产品／设计报价待办 → 协助人员",
+    "input": "准确商机与报价待办存在，当前拥有配置权限。",
+    "action": "分别设置SM助理和实战培训师，二者在本产品商机权限相同。商机卡片只显示本商机人员，不显示项目OKB商务经理和PM助理；设计商机的单项编辑仅配置SM助理，不提供实战培训师及项目岗位；设计报价待办在右侧次要操作区直接显示入口。产品报价待办入口与绑定草稿并排。",
     "outputs": [
       [
         "商机安排",
-        "同人兼任允许；配置其中一岗位不修改其他岗位，也不授予人员配置或改派SM权限。"
+        "同人兼任允许；配置其中一岗位不修改其他岗位，也不授予人员配置或改派SM权限。 设计执行、审核待办及客户分享上下文不提供此人员配置入口。"
       ]
     ],
     "gate": "安排、更换、取消按真实变化通知，旧消息重验授权。",
@@ -1718,6 +1718,6 @@ if(link)requestAnimationFrame(()=>$('[data-node="'+state.selected+'"]')?.scrollI
 </script>
 
 
-<script src="./release-notice-loader.js?v=5ea30ca24b7cc9b5590ea1a6b5574ee7b53e2601804912a1f3eeb45added5f53" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="5ea30ca24b7cc9b5590ea1a6b5574ee7b53e2601804912a1f3eeb45added5f53" data-release-built-at="2026-12-02T06:43:17.551Z"></script>
+<script src="./release-notice-loader.js?v=517aa39f2eb9fa250079426aaf07ff191286b5338be34db9d07c8c80873cb4f3" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="517aa39f2eb9fa250079426aaf07ff191286b5338be34db9d07c8c80873cb4f3" data-release-built-at="2026-12-02T08:11:08.147Z"></script>
 </body>
 </html>
