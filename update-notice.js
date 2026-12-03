@@ -180,6 +180,6 @@
     restoreReading(root, documentKey);
     try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch { /* Independent readers run their own observer. */ }
     const url = new URL('./app-release.json', script.src).href;
-    root.CRMReleaseNotice.watcher = createReleaseWatcher({ version: script.dataset.releaseVersion || "802a40dcdd111fa3cfccaa74d7addf94308469e50eb85a8a915fa136b920a701", builtAt: script.dataset.releaseBuiltAt || "2026-12-02T08:43:05.932Z", documentKey, url, onUpdate: release => { try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch {} showNotice(root.document, root, { documentKey, version: release.version, client:root.document.documentElement?.dataset?.entry==='client' }); }, fetch: root.fetch.bind(root), document: root.document, window: root });
+    root.CRMReleaseNotice.watcher = createReleaseWatcher({ version: script.dataset.releaseVersion || "dc6259392c3fcb4abeb318d7152115de1ebeb2854189d71cb64fffdec8509d77", builtAt: script.dataset.releaseBuiltAt || "2026-12-03T01:52:35.436Z", documentKey, url, onUpdate: release => { try { if (documentKey && root.parent !== root && root.parent.CRMReleaseNotice?.watcher) return; } catch {} showNotice(root.document, root, { documentKey, version: release.version, client:root.document.documentElement?.dataset?.entry==='client' }); }, fetch: root.fetch.bind(root), document: root.document, window: root });
   }
 })(typeof window === 'undefined' ? globalThis : window);
