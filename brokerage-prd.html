@@ -1,1 +1,55 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>中介档案与项目居间费用 PRD</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#1e3546;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:840px;margin:auto;padding:24px}section{background:white;padding:34px 40px;margin:0 0 22px;border:1px solid #dce5ea;border-radius:10px}h1{font-size:28px}h2{font-size:23px;margin:10px 0}h3{font-size:15px;margin:0;color:#175979}p{margin:3px 0 0}small{color:#566d7c}article{border-top:1px solid #dde6ed;padding:12px 0 5px}header{margin-bottom:18px}a{color:#126499}@media(max-width:600px){main{padding:8px}section{padding:18px}}@page{size:A4;margin:16mm 17mm}@media print{body{background:white;font-size:10.5pt}main,section{padding:0;margin:0}section{border:0;break-after:page}section:last-child{break-after:auto}article{break-inside:avoid}nav{display:none}h1{font-size:20pt}h2{font-size:16pt}}</style><main><section><header><small>产品需求文档 · V1.0 · 2026-12-08</small><h1>中介档案与项目居间费用</h1><nav><a href="./brokerage-prd.pdf">下载 PDF</a>　<a href="./space-quote-prd.html#brokerage">在总 PRD 中查看</a></nav><h2>中介档案</h2><small>客户与项目 → 中介档案</small><p>业务人员在这里维护中介及其收款账户。同一份档案可以用于多个项目。</p></header><article><h3>建档与归属</h3><p>中介名称后是负责人，默认当前创建人，可改选有权限的人员。保存时生成中介编号，格式为 HB + 四位年份 + 五位流水号，例如 HB202600001。编号始终为列表首列。</p></article><article><h3>必填资料</h3><p>中介名称、负责人、证件号码、联系电话或传真、联系地址、中介类型必填。企业可填统一社会信用代码，个人可填身份证号、护照号或其他证件号。类型为“其他”时补充说明，备注选填。</p></article><article><h3>重复档案</h3><p>仅在中介档案内核对证件号码。重复时提示原档案的创建部门和创建人，业务人员核对后使用已有档案。多名中介可以共用联系电话。</p></article><article><h3>收款账户</h3><p>每个中介至少保留一个账户，可添加多个。每个账户必填收款人姓名、收款人地址、银行账号和开户银行，银行地址和 SWIFT 代码选填。</p></article><article><h3>查看与编辑</h3><p>按负责人及授权部门显示档案，可切换本人范围。点击中介名称或“详情”查看资料、账户和关联项目明细；明细展示项目号、名称、成交品类、佣金比例、居间费、FSSC 结算状态及合同最新导出时间。项目明细仅供查看。编辑通过抽屉保存，点抽屉外可关闭。</p></article><article><h3>查找与导出</h3><p>快捷搜索支持名称、编号、电话、负责人、部门和类型。高级搜索可组合类型、部门、负责人、费用单结算状态、关联项目、合同导出情况和日期范围。“导出当前结果”生成当前筛选范围的 CSV。</p></article><article><h3>统计卡片</h3><p>卡片显示中介数、去重项目数、累计居间费、未结清费用单笔数。点击可筛选，再点恢复；金额卡按金额降序。未结清笔数统计未结算和部分结算费用单。</p></article></section><section><header><h2>项目居间费用单</h2><small>项目管理 → 项目详情 → 居间费用列表</small><p>项目经理或有项目维护权限的人员为当前项目建立一张费用单。一名中介可服务多个项目，每个项目最多有一张费用单。</p></header><article><h3>新建与编辑</h3><p>“居间费用列表”位于“订单列表”右侧。项目尚无费用单时可新建，保存后通过原记录编辑或导出合同。重复创建时提示返回列表编辑。</p></article><article><h3>选择中介</h3><p>先选中介，再展示档案资料。找不到时点“新增中介”，保存档案后自动返回费用单并选中，保留已填项目资料。</p></article><article><h3>选择收款账号</h3><p>从所选中介的账户中手动选择，只有一个账户也要选择。更换中介时清空原账户，重新选择后带出对应资料。</p></article><article><h3>本单资料</h3><p>中介资料、收款人、银行账号及开户银行等可按本单需要调整，保存至本单。档案保留原资料。项目名称、国家、客户名称和联系方式可调整；按客户首笔入款公司选择我方签约主体，系统带出的主体登记号码、地址、电话为只读。</p></article><article><h3>佣金计算</h3><p>项目金额取当前项目，佣金比例默认带入项目比例，可在本单调整，范围为 0% 至 100%，最多两位小数。预计居间费 = 项目金额 × 本单佣金比例，以元计、四舍五入到分。例如 878,000 元 × 3.75% = 32,925.00 元。</p></article><article><h3>金额变化</h3><p>项目金额变化后，以最新项目金额和本单比例重新计算，并更新同一张费用单。编辑期间项目金额或费用单已变化时，提示重新打开核对，避免覆盖其他人的更新。</p></article></section><section><header><h2>双语居间合同</h2><small>费用单 → 保存并导出合同，或居间费用列表 → 导出合同</small><p>业务人员在费用单内确认信息后，系统将本单资料填入双语合同模板并导出 Word 文件。</p></header><article><h3>导出条件</h3><p>保存费用单需完成中介及账户选择、必填项目资料、佣金比例和我方签约主体。导出合同另需客户电话或邮箱。缺少时按提示补齐后重试。</p></article><article><h3>合同内容</h3><p>合同使用本单确认的签约主体、中介资料、收款账户、项目信息、客户联系方式和佣金比例。选择中介后在本单修改的银行账号会体现在本次导出的合同中。</p></article><article><h3>签订日期及期限</h3><p>每次导出都按北京时间当天填写签订日期和合同开始日期，结束日期为六个月后对应日；目标月份没有该日时取月末。以上日期由系统填写。</p></article><article><h3>再次导出</h3><p>例如 12 月 8 日导出，合同期至次年 6 月 8 日。12 月 11 日再次导出，同一张费用单的新合同从 12 月 11 日起算，至次年 6 月 11 日。费用单记录本次导出时间，中介档案显示其各项目中最新一次导出时间。</p></article><article><h3>结算规则提示</h3><p>可在费用单展开查看提款资料、特批事项和支付时间。按当前原型规则，分期支付或佣金比例达到 10%（含）等情况须在签约前通过企业微信申请佣金特批。申请路径为“工作台 → 审批 → 佣金特批申请”。</p></article></section><section><header><h2>FSSC 结算与中介汇总</h2><small>项目居间费用列表、中介档案列表及关联项目明细</small><p>CRM 负责费用单和金额，FSSC 提供结算结果。本版通过模拟收发演示，演示数据保存在当前浏览器。</p></header><article><h3>费用单更新</h3><p>新建或修改费用单、项目金额改变时，CRM 按原费用单标识更新项目金额、佣金比例和居间费。模拟回传须对应当前费用单版本；过期回传不能覆盖新版本，重复回传同一结果只生效一次。</p></article><article><h3>项目状态</h3><p>新建费用单初始显示“未结算”（灰）。收到有效回传后显示“未结算”“部分结算”（橙）或“已结算”（绿）。已有回传的费用单发生修改后显示“待 FSSC 回传”（蓝），直到收到新版本结果。</p></article><article><h3>中介汇总状态</h3><p>无费用单显示“暂无费用单”。任一项目待回传时优先显示“待 FSSC 回传”。其余项目全部未结算或全部已结算时，显示对应状态；有部分结算，或已结算与未结算并存，显示“部分结算”。</p></article><article><h3>金额与筛选口径</h3><p>累计居间费汇总该中介所有关联项目费用单的当前居间费；每个项目只计一笔。已结算的现金金额不能由此推断。高级搜索按单笔状态匹配，例如中介有一笔已结算、一笔未结算，列表汇总为部分结算，按未结算搜索也可找到。</p></article><article><h3>验收示例</h3><p>同一中介在两个项目的费用分别为 45 元和 78 元，一笔已结算、一笔未结算。列表应显示累计 123 元、部分结算，详情按项目显示两个原始状态。两笔都回传已结算后，列表应显示已结算。</p></article></section></main></html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中介档案与项目居间费用 · 业务说明</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#fff;color:#23394b;font:15px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1120px;margin:auto;padding:32px 40px 60px}header{border-bottom:2px solid #26706f;padding-bottom:18px}h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.35}header p{margin:9px 0;color:#415c6c}a{color:#12619a;text-underline-offset:3px}small{color:#526777}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 0;border-bottom:1px solid #d8e3e7}section{padding:29px 0;border-bottom:1px solid #d8e3e7}h2{font-size:22px;line-height:1.4}h3{font-size:16px;margin:19px 0 6px}p,ol,ul{margin:8px 0}li{padding:2px 0}ol,ul{padding-left:1.6em}.path{color:#496273;font-size:14px;margin:5px 0 13px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid #dce5e9}th{background:#eff5f6;color:#294d55}td:first-child{width:23%;font-weight:600}td:nth-child(2){min-width:4em}.example{padding:10px 14px;background:#f0f7f6;border-left:3px solid #337d78;margin-top:14px}.links{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px}.tag{white-space:nowrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px}@media(max-width:620px){main{padding:20px 14px}h1{font-size:22px}h2{font-size:19px}th,td{padding:7px 5px}.path{font-size:13px}td:first-child{width:27%}nav{gap:6px 14px}}@page{size:A4;margin:17mm 18mm}@media print{main{padding:0}body{font-size:10.5pt}h1{font-size:20pt}h2{font-size:16pt}h3{font-size:12pt}section{padding:10px 0 0;border:0}section+section{break-before:page}table{font-size:10pt}tr,.example{break-inside:avoid}header{padding-bottom:8px}nav,.links a{display:none}th,.example,.dot{print-color-adjust:exact}h3{break-after:avoid}}
+</style></head><body><main>
+<header><h1>中介档案与项目居间费用</h1><p>同一位中介只需建一次档案。每次合作，在对应项目里开一张费用单，用它计算佣金、导出合同、查看结算进度。</p><div class="links"><small>专项 PRD V1.1 · 2026-12-08</small><a href="./brokerage-prd.pdf">下载 PDF</a><a href="./space-quote-prd.html#brokerage">查看总 PRD</a></div></header>
+<nav aria-label="办理事项"><a href="#archive">建中介档案</a><a href="#fee">开费用单</a><a href="#contract">导出合同</a><a href="#settlement">查结算进度</a><a href="#lookup">筛选和导出档案</a></nav>
+<section id="archive"><h2>第一次和这位中介合作，要填什么？</h2><p class="path">客户与项目 → 中介档案 → 新增中介</p>
+<table><thead><tr><th>填写项</th><th>要求</th><th>怎么填</th></tr></thead><tbody>
+<tr><td>中介名称、负责人</td><td>必填</td><td>填个人或公司名称。负责人默认是你，可改选有权限的同事。</td></tr>
+<tr><td>证件号码</td><td>必填</td><td>公司填统一社会信用代码；个人填身份证号、护照号或其他证件号。</td></tr>
+<tr><td>联系电话／传真、联系地址</td><td>必填</td><td>填中介的联系方式。多个中介可以共用一个电话号码。</td></tr>
+<tr><td>中介类型</td><td>必填</td><td>选择对应类型。选“其他”时，还要写明具体类型。</td></tr>
+<tr><td>收款账户</td><td>至少一个</td><td>每个账户填写收款人姓名、收款人地址、银行账号、开户银行。点击“添加”可再登记一个账户。</td></tr>
+<tr><td>备注、银行地址、SWIFT 代码</td><td>选填</td><td>有补充说明或银行提供了相关信息时填写。</td></tr></tbody></table>
+<h3>提示证件号重复，怎么办？</h3><p>CRM 只在中介档案里核对证件号。提示会告诉你哪个部门的哪位同事建过档。先和对方核对，确认是同一中介后，在费用单里选择已有档案。</p>
+<p>保存后，CRM 自动生成中介编号，显示在列表第一列。例如 <b>HB202600001</b> 由 HB、四位年份和五位流水号组成。</p></section>
+<section id="fee"><h2>项目要付佣金，怎么开费用单？</h2><p class="path">项目管理 → 打开项目 → 订单列表右侧的“居间费用列表”</p>
+<p>有项目维护权限的人员可以办理。<b>一个项目最多一张费用单。</b>列表为空时点“新建居间费用”；已有记录时直接点“编辑”。</p>
+<ol><li><b>选中介。</b>选好后会带出档案资料。找不到时点“新增中介”。保存档案后自动回到本单，新中介已选中，之前填的项目资料也会保留。</li>
+<li><b>选收款账号。</b>下拉框只列出这位中介的账户，只有一个也要手动选。换中介后，重新选择对应账户。</li>
+<li><b>核对本单资料。</b>中介资料、收款人、银行账号、开户银行，以及项目名称、国家、客户名称和联系方式都可按本次合作调整。修改只保存在本单。</li>
+<li><b>选我方签约主体。</b>选择收到客户首笔款的公司。登记号码、电话和地址由系统带出，只供核对。</li>
+<li><b>确认比例并保存。</b>佣金比例默认取项目上的比例，本单可调整为 0% 至 100%，最多两位小数。点“保存费用单”完成。</li></ol>
+<h3>预计居间费怎么算？</h3><p class="example"><b>项目金额 × 本单佣金比例 = 预计居间费</b><br>项目金额 878,000 元，比例 3.75%，预计居间费就是 <b>32,925.00 元</b>。</p>
+<p>金额四舍五入到分。项目金额变动后，CRM 用最新金额重新计算，更新同一张费用单。如果保存时提示金额或费用单已更新，重新打开，核对后再保存。</p></section>
+<section id="contract"><h2>怎么导出合同？日期填哪一天？</h2><p class="path">填写费用单时点“保存并导出合同”，或在已有费用单右侧点“导出合同”</p>
+<p>先核对签约主体、中介、收款账户、项目信息和佣金比例，再补齐<b>客户电话或邮箱</b>。导出的双语 Word 合同使用本单确认的信息，包括在本单修改过的账号。</p>
+<h3>签订日期和合同期限由 CRM 填写</h3><p>签订日期、开始日期都取本次导出当天（北京时间）。结束日期为六个月后的同一天；该月没有对应日期时，取月末。</p>
+<table><thead><tr><th>同一张费用单</th><th>签订及开始日期</th><th>合同结束日期</th></tr></thead><tbody>
+<tr><td>首次导出</td><td>2026 年 12 月 8 日</td><td>2027 年 6 月 8 日</td></tr>
+<tr><td>隔三天再导出</td><td>2026 年 12 月 11 日</td><td>2027 年 6 月 11 日</td></tr></tbody></table>
+<p>费用单显示这份合同的最新导出时间。中介档案显示该中介所有项目中最近一次导出合同的时间。</p>
+<h3>哪些情况需要提前申请？</h3><p>分期支付、佣金比例达到 10%（含）或其他超出规则的情况，签约前要在企业微信进入“工作台 → 审批 → 佣金特批申请”。提款资料和支付时间可在费用单顶部展开“居间费用结算规则”查看。</p></section>
+<section id="settlement"><h2>怎么看一个项目、一个中介结算到哪了？</h2><p>查单个项目，打开“居间费用列表”，看 <b>FSSC 结算状态</b>。查一位中介的整体进度，打开“中介档案”，看列表中的<b>结算状态</b>。</p>
+<h3>中介列表的状态怎么判断？</h3>
+<table><thead><tr><th>列表显示</th><th>关联项目的情况</th></tr></thead><tbody>
+<tr><td>暂无费用单</td><td>该中介还没有项目费用单。</td></tr>
+<tr><td class="tag"><i class="dot" style="--c:#718096"></i>未结算</td><td>所有费用单都是未结算。新建费用单的初始状态也是未结算。</td></tr>
+<tr><td class="tag"><i class="dot" style="--c:#b77716"></i>部分结算</td><td>有费用单只结了一部分，或一些项目已结算、另一些还没结算。</td></tr>
+<tr><td class="tag"><i class="dot" style="--c:#208452"></i>已结算</td><td>所有项目的费用单都已结算。</td></tr>
+<tr><td><i class="dot" style="--c:#2877af"></i>待 FSSC 回传</td><td>已有结算结果的费用单发生变更，正在等 FSSC 确认最新结果。只要有一单在等，中介列表就优先显示此状态。</td></tr></tbody></table>
+<p class="example"><b>例如，这位中介有两个项目。</b>甲项目居间费 45 元，已结算；乙项目 78 元，未结算。中介列表显示“累计居间费 123 元、部分结算”。点中介名称即可看到是哪一笔没结。乙项目也结清后，汇总变为“已结算”。</p>
+<h3>CRM 和 FSSC 各负责什么？</h3><p>CRM 把新建或变更后的费用单金额、比例和居间费更新给 FSSC，FSSC 返回结算进度。CRM 采用与最新费用单一致的结果。旧结果不能覆盖新结果，同一结果重复返回只计一次。</p><p>当前原型用“模拟 FSSC 回传”演示这一步，数据保存在当前浏览器。</p></section>
+<section id="lookup"><h2>怎么找出还有费用没结清的中介？</h2><p class="path">客户与项目 → 中介档案</p><p>点顶部的<b>“未结清费用单”</b>，列表会筛出有未结算或部分结算费用单的中介。卡片上的数字是费用单笔数。再点一次，恢复当前搜索范围内的全部档案。</p>
+<table><thead><tr><th>想做什么</th><th>在哪里看、怎么操作</th></tr></thead><tbody>
+<tr><td>查本人或部门的档案</td><td>“个人档案”显示由你负责的中介。“全部可见档案”包含本人及有权限查看的部门档案。</td></tr>
+<tr><td>快速找人</td><td>搜索中介名称、编号、电话、负责人、部门或类型。</td></tr>
+<tr><td>按项目或结算状态查找</td><td>高级搜索可组合中介类型、部门、负责人、单笔费用的结算状态、关联项目、合同导出情况和导出日期范围。</td></tr>
+<tr><td>查看项目和费用合计</td><td>点“关联项目”查看有项目的中介，项目数按项目去重。点“累计居间费”按金额从高到低查看。金额包含该中介所有项目费用单上的居间费，每个项目计一次；实际结算进度另看 FSSC 状态。</td></tr>
+<tr><td>核对档案或项目明细</td><td>点中介名称或“详情”，可查收款账户、项目号、项目名称、成交品类、佣金比例、居间费、FSSC 结算状态和合同最新导出时间。明细在当前抽屉查看。</td></tr>
+<tr><td>修改或导出</td><td>点“编辑”修改并保存档案。点抽屉外可关闭。要导出列表，先设好筛选条件，再点“导出当前结果”下载 CSV。</td></tr></tbody></table>
+<p class="example"><b>为什么按“未结算”搜索，还会看到“部分结算”？</b><br>高级搜索检查每一张费用单。只要有一笔未结算，就能搜到该中介；列表显示的是这个中介所有费用单的汇总状态。</p></section>
+</main></body></html>
