@@ -74,7 +74,7 @@
 </style>
 </head>
 <body>
-<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-12-03T10:15:00+08:00">2026.12.03 10:15</time><span class="badge">新版业务旅程</span></div></header>
+<header class="frame topbar"><div class="brand"><span class="wordmark">敬城</span><span class="brand-en">GEORGE GROUP</span></div><div class="top-meta"><time datetime="2026-12-10T10:24:00+08:00">2026.12.10 10:24</time><span class="badge">新版业务旅程</span></div></header>
 <div class="nav-wrap"><nav class="frame nav" aria-label="流程视图">
   <button class="tab" data-view="journey" aria-selected="true"><span>01</span>业务旅程</button>
   <button class="tab" data-view="lanes" aria-selected="false"><span>02</span>角色泳道</button>
@@ -127,9 +127,9 @@ const stages = [
   },
   {
     "name": "分配与承接",
-    "short": "按资格分配，成功办理业务后接受",
-    "output": "待接受商机与原报价待办",
-    "note": "普通品类共用同项目品类名额；其他部门按SM及自定义名称查重，跨区或转介绍先审批。成功接受本身不结束产品报价待办。 George项目分配OKB的SM前，先设置项目OKB商务经理。"
+    "short": "商机成功生成后自动承接",
+    "output": "洽谈中的商机与报价待办",
+    "note": "普通品类共用同项目品类名额；其他部门按SM及自定义名称查重，跨区或转介绍先审批。成功生成商机后，同步负责人至企微项目群。 George项目分配OKB的SM前，先设置项目OKB商务经理。"
   },
   {
     "name": "报价与订单",
@@ -238,7 +238,7 @@ const nodes = [
     "action": "按OA实际主副部门、标准品类及区域资格选择SM，或选择设计师主管；普通品类同项目共用一个当前SM名额，其他部门按SM及自定义名称校验，不得占用固定品类名称。跨区域及转介绍先审批。 George项目按已保存项目部门划分，非OKB均属George；分配OKB的SM前先设置有效OKB商务经理，分配页面提供便捷入口并保留输入。",
     "outputs": [
       [
-        "待接受商机及报价待办",
+        "洽谈中的商机及报价待办",
         "区域内与设计分配直接建立；跨区域或转介绍仍先审批。"
       ]
     ],
@@ -294,20 +294,20 @@ const nodes = [
     "phase": 1,
     "x": 3,
     "y": 1,
-    "title": "待接受采购商机 · 产品报价待办",
+    "title": "采购商机生成 · 产品报价待办",
     "owner": "SM / SM助理 / 实战培训师 / 对应部门授权人员",
     "with": "项目PM",
     "system": "CRM",
     "entry": "分配成功 / 总经办审批通过",
     "input": "SM收到同一商机的产品报价待办。",
-    "action": "在当前产品商机成功暂存、提交、绑定草稿、创建费用单或商机加单时记录接受；仅打开、取消或失败不接受。接受本身不完成产品报价待办；拒绝必须填写原因。项目身份不能代替接收人承接。",
+    "action": "商机初始状态为洽谈中。项目群同步加入负责人，产品报价待办由报价负责人办理。仅洽谈中且没有任何关联订单的商机可填写原因驳回，费用订单也计入。",
     "outputs": [
       [
         "产品商机与原报价待办",
-        "保留准确关联、实际接受人及时间；成功提交或绑定才办结原报价待办。"
+        "保留与商机的关联；成功提交或绑定才办结原报价待办。"
       ]
     ],
-    "gate": "接受事实与报价处理分别保留；成功提交或绑定才完成原报价待办。",
+    "gate": "产品报价待办继续办理；成功提交或绑定才完成原报价待办。",
     "reverse": "拒绝须原因，通知PM并保留原历史，已拒绝仅查看待办。",
     "routes": [
       [
@@ -326,13 +326,13 @@ const nodes = [
     "phase": 1,
     "x": 3,
     "y": 3,
-    "title": "待接受设计商机 · 设计报价待办",
+    "title": "设计商机生成 · 设计报价待办",
     "owner": "设计师主管 / 对应部门授权人员 / 本商机有效SM助理",
     "with": "项目PM",
     "system": "CRM",
     "entry": "PM分配设计服务成功",
     "input": "主管收到设计报价待办，保留期限与协调安排。",
-    "action": "直接创建设计单，成功后接受商机并完成同一报价待办；仅打开或取消不接受。不承接可拒绝。",
+    "action": "商机生成即进入洽谈中。生成设计单后完成报价待办。驳回时须仍为洽谈中且没有任何关联订单，包括费用订单。",
     "outputs": [
       [
         "设计商机与原报价待办",
@@ -359,7 +359,7 @@ const nodes = [
     "with": "项目PM（查看与协作）",
     "system": "CRM",
     "entry": "产品报价待办 / 商机详情 → 报价编辑",
-    "input": "待接受或已接受采购商机，当前人员有报价权限。",
+    "input": "已生成采购商机，当前人员有报价权限。",
     "action": "直接编制产品报价或绑定本人有权使用的独立草稿。暂存保留工作稿；正式提交校验本模板必填项、价格公式、实际使用的项目空间、CBM和Weight。组件图片、型号、尺寸等基础资料必填；价格随模板成员金额只读汇总，回原产品行改价。绑定候选只限本人创建、担任方案经理或SM助理的草稿，部门权限不扩大草稿选择范围。项目PM、OKB商务经理、PM助理不能仅凭项目身份编辑产品模板。 当前项目PM、有效PM助理、已设置且有效的OKB商务经理，以及获当前PM或该商务所属部门授权的人员（含全部门）均可使用完整产品报价快速编辑，字段范围与原快速编辑相同。部门授权须显式配置并覆盖对应人员所属部门及其下级；同部门关系本身不授权。项目未设置有效商务时，不成立商务部门授权；PM助理所属部门不自动获得权限。",
     "outputs": [
       [
@@ -444,8 +444,8 @@ const nodes = [
     "with": "项目PM（查看与协作）",
     "system": "CRM",
     "entry": "设计报价待办 / 设计商机 → 创建设计单",
-    "input": "待接受或已接受设计商机，当前设计负责人或本商机有效SM助理有录单权限。",
-    "action": "填写设计费用、附件与备注，确认创建同一设计单；不使用产品报价暂存、组件或独立提交步骤。成功创建同时记录商机接受、POMS请求和原设计报价待办完成；不要求客户先确认。 打开及写入前核对原报价待办的持久负责人、协助权限；旧页面授权变化时保留输入并拒绝过期保存。",
+    "input": "已生成设计商机，当前设计负责人或本商机有效SM助理有录单权限。",
+    "action": "填写设计费用、附件与备注，确认创建同一设计单；不使用产品报价暂存、组件或独立提交步骤。成功创建同时记录POMS请求和原设计报价待办完成；不要求客户先确认。 打开及写入前核对原报价待办的持久负责人、协助权限；旧页面授权变化时保留输入并拒绝过期保存。",
     "outputs": [
       [
         "设计单",
@@ -1718,6 +1718,6 @@ if(link)requestAnimationFrame(()=>$('[data-node="'+state.selected+'"]')?.scrollI
 </script>
 
 
-<script src="./release-notice-loader.js?v=dd5ea42a1001c195172e3f492f4fffa09ad6131367f9e17395058e4b14261ad6" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="dd5ea42a1001c195172e3f492f4fffa09ad6131367f9e17395058e4b14261ad6" data-release-built-at="2026-12-03T02:15:40.476Z"></script>
+<script src="./release-notice-loader.js?v=198e38e726be592a482771d4b5eadbe6c15bc74c160b3ffa526abc81182c7ec6" defer data-crm-document-release data-release-document="new-workflow.html" data-release-version="198e38e726be592a482771d4b5eadbe6c15bc74c160b3ffa526abc81182c7ec6" data-release-built-at="2026-12-10T02:25:32.972Z"></script>
 </body>
 </html>
