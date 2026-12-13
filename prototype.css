@@ -2097,3 +2097,72 @@ html[data-entry=client] .app,html[data-entry=client] .cq-close{display:none!impo
 @media(max-width:700px){.v68-application-review>dl{grid-template-columns:1fr;padding:5px 12px}.v68-application-review>dl>div{padding:6px 0}}
 
 .v68-application-materials .v69-read-attachments+h3{margin-top:16px}
+
+.wk-mall-fx {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:10px 0;color:#47637a;font-size:12px}
+.wk-mall-fx-dialog {box-sizing:border-box;width:min(390px,94vw);max-height:90vh;margin:auto;padding:22px;border:1px solid #d7e3ec;border-radius:10px;background:#fff;color:#253c50;box-shadow:0 12px 42px #17354a33}
+.wk-mall-fx-dialog::backdrop {background:#18324766}
+.wk-mall-fx-dialog h2 {margin:0 0 18px;font-size:18px}
+.wk-mall-fx-dialog label {display:grid;gap:6px;margin:12px 0;font-size:13px}
+.wk-mall-fx-dialog input,.wk-mall-fx-dialog select {box-sizing:border-box;width:100%;height:36px;padding:0 9px;border:1px solid #becfdd;border-radius:5px;font:inherit}
+.wk-mall-fx-dialog input:read-only {background:#f1f5f8}
+.wk-mall-fx-dialog p {color:#546d80;font-size:13px;line-height:1.6}
+.wk-mall-fx-dialog footer {display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+.wk-item-space {display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;color:#425d73;font-size:12px}
+.wk-item-space input {box-sizing:border-box;min-width:0;width:100%;padding:5px 7px;border:1px solid #c8d6e2;border-radius:4px;color:#253c50}
+.wk-cart-bottom [data-wk="saveMallDraft"] {margin-bottom:7px}
+
+.wk-mall .wk-mall-layout {grid-template-columns:148px minmax(0,1fr)}
+.wk-mall-actions,.wk-cart-actions,.wk-bulk-rooms>div,.wk-room-line,.wk-bulk-rooms form {display:flex;align-items:center;gap:10px}
+.wk-mall-actions {flex-wrap:wrap;justify-content:flex-end}
+dialog.wk-cart-drawer {position:fixed;inset:0 0 0 auto;box-sizing:border-box;margin:0;width:min(525px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid #d7e2eb;border-radius:0;background:#fff;color:#29465b;box-shadow:-6px 0 30px #16395920}
+dialog.wk-cart-drawer:not([open]) {display:none}
+dialog.wk-cart-drawer[open] {display:flex;flex-direction:column}
+.wk-cart-drawer::backdrop {background:#162e424a}
+.wk-cart-drawer .wk-cart-head,.wk-cart-drawer .wk-cart-bottom {flex:none;padding:14px 20px}
+.wk-cart-head>div {display:flex;align-items:center;gap:10px}
+.wk-cart-drawer .wk-cart-head h2 {font-size:18px}
+.wk-cart-scroll {min-height:0;overflow:auto;overscroll-behavior:contain;flex:1}
+.wk-manage-rooms,.wk-bulk-rooms {padding:12px 20px;border-bottom:1px solid #e2e9ef}
+.wk-manage-rooms summary {font-size:14px;font-weight:600;cursor:pointer}
+.wk-bulk-rooms form {margin-top:8px;flex-wrap:wrap}
+.wk-bulk-rooms form input {min-width:9em;flex:1;padding:7px 9px;border:1px solid #c8d6e2;border-radius:5px;background:white;color:inherit}
+.wk-bulk-rooms [hidden]{display:none}
+.wk-bulk-rooms [data-room-feedback]:not(:empty){margin-top:7px;color:#34674c}
+.wk-room-line {margin:8px 0 0;font-size:13px}
+.wk-room-line span {flex:1;overflow-wrap:anywhere}
+.wk-room-line button {border:0;background:none;color:#326c99;cursor:pointer}
+.wk-bulk-rooms {background:#f5f8fb;font-size:13px}
+.wk-bulk-rooms>div+div {margin-top:8px}
+.wk-bulk-rooms [data-cart-count] {color:#637b8c}
+.wk-cart-drawer .wk-cart-list {max-height:none;overflow:visible;padding:0 20px}
+.wk-cart-drawer .wk-cart-item {grid-template-columns:18px 52px minmax(0,1fr);align-items:start}
+.wk-cart-item>[type=checkbox] {margin:4px 0}
+.wk-cart-drawer .wk-cart-item h3 {font-size:14px}
+.wk-cart-drawer .wk-cart-item p,.wk-cart-drawer .wk-item-space {font-size:12px}
+.wk-cart-empty {padding:28px 0;color:#627a8e;font-size:13px}
+.wk-cart-actions>* {flex:1}
+.wk-cart-actions [data-wk=saveMallDraft] {margin:0}
+.wk-cart-drawer .wk-cart-bottom {border-top:1px solid #dce6ed}
+@media(max-width:650px){.wk-mall .wk-mall-layout{display:block}.wk-mall-head{flex-wrap:wrap}.wk-mall-actions{justify-content:flex-start}.wk-cart-drawer .wk-cart-bottom,.wk-cart-drawer .wk-cart-head{padding:12px 14px}}
+
+.wk-space-trigger {display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%;min-width:0;min-height:34px;padding:6px 10px;background:white;color:#36576b;font:inherit;text-align:left;border:1px solid #c7d7e4;border-radius:6px;cursor:pointer}
+.wk-space-trigger span:first-child {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk-bulk-rooms>.wk-space-trigger {margin-top:8px}
+.wk-space-trigger[aria-expanded=true],.wk-space-trigger:focus-visible {outline:2px solid #90c8ee;outline-offset:1px}
+.wk-space-menu {position:fixed;inset:auto;margin:0;box-sizing:border-box;padding:5px;overflow:auto;overscroll-behavior:contain;max-width:100vw;border:1px solid #cddde8;border-radius:7px;background:#fff;color:#29465b;font:inherit;font-size:13px;box-shadow:0 5px 18px #173a5224}
+.wk-space-search {position:sticky;top:-5px;background:white;padding:3px 2px 6px}
+.wk-space-menu input {box-sizing:border-box;width:100%;height:32px;padding:5px 9px;color:inherit;border:1px solid #c7d7e4;border-radius:4px;font:inherit;background:#fff}
+.wk-space-options small {display:block;padding:7px 8px 3px;color:#647e90;font-size:11px}
+.wk-space-row {display:flex;align-items:center;gap:2px;min-height:32px}
+.wk-space-menu button {font:inherit;color:#386985;cursor:pointer;background:transparent;border:0;border-radius:4px;padding:6px}
+.wk-space-row [data-space-pick],.wk-space-create {flex:1;text-align:left;overflow-wrap:anywhere}
+.wk-space-menu .wk-space-create {width:100%;color:#17699c}
+.wk-space-row [aria-pressed=true],.wk-space-menu button:hover,.wk-space-menu button:focus-visible {background:#edf5fb;color:#185e8a}
+.wk-space-row [data-space-delete],.wk-space-row [data-space-rename] {font-size:12px;flex:none}
+.wk-space-edit {padding:6px}.wk-space-edit label {display:grid;gap:5px}.wk-space-edit>div {display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+
+.wk-mall-language {display:inline-flex;align-items:center;padding:3px;background:#edf3f7;border:1px solid #cfdeea;border-radius:7px}
+.wk-mall-language button {border:0;border-radius:4px;background:transparent;padding:6px 10px;color:#50697c;font:inherit;cursor:pointer}
+.wk-mall-language button[aria-pressed="true"] {background:white;color:#196495;box-shadow:0 1px 3px #24486024;font-weight:600}
+.wk-mall-language button:focus-visible {outline:2px solid #287fb5;outline-offset:1px}
