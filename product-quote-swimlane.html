@@ -185,7 +185,7 @@ svg.fit{height:100dvh;max-width:none;cursor:zoom-in}
 <text x="34" y="1140.0" font-size="20" fill="#143352" font-weight="700" text-anchor="start">订单金额</text>
 <text x="158" y="1139.65" font-size="19" fill="#506780" font-weight="450" text-anchor="start">折后含佣金额（一口价）与佣金按订单汇率分别折算为人民币，各保留两位小数后相减。</text>
 <text x="34" y="1191.0" font-size="20" fill="#143352" font-weight="700" text-anchor="start">金额提醒</text>
-<text x="158" y="1190.65" font-size="19" fill="#506780" font-weight="450" text-anchor="start">订单币种、汇率或折后含佣金额实际变更时，原报价与折后含佣金额均按各自汇率折人民币。差异达到或超过 20% 时，提示与 SM 核对，可返回修改或继续。</text>
+<text x="158" y="1190.65" font-size="19" fill="#506780" font-weight="450" text-anchor="start">订单币种、汇率或折后含佣金额实际变更时，原报价与折后含佣金额均按各自汇率折人民币。差异达到或超过 5% 时，提示与 SM 核对，可返回修改或继续。</text>
 </svg><script>
 const svg=document.querySelector('svg');
 if(window.innerWidth<1280 || window.innerHeight>=window.innerWidth*.5)svg.classList.add('fit');
